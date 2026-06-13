@@ -1,0 +1,3 @@
+[submodule "scripts/kconfig"]
+	path = scripts/kconfig
+	url = https://github.com/zephyrproject-rtos/Kconfiglib.git

@@ -1,0 +1,19 @@
+choice CMAKE_BUILD_TYPE
+	prompt "Build type"
+	default CMAKE_BUILD_TYPE_Debug
+
+	config CMAKE_BUILD_TYPE_Release
+		bool "Release"
+	config CMAKE_BUILD_TYPE_Debug
+		bool "Debug"
+	config CMAKE_BUILD_TYPE_RelWithDebInfo
+		bool "RelWithDebInfo"
+	config CMAKE_BUILD_TYPE_MinSizeRel
+		bool "MinSizeRel"
+endchoice
+
+config CMAKE_C_FLAGS
+	string "C flags"
+
+config CMAKE_CXX_FLAGS
+	string "CXX flags"
