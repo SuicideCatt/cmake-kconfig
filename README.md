@@ -12,7 +12,7 @@ Minimal cmake subproject with Kconfig integration adapted from
 
 ```bash
 # Installation
-git submodule add URL submodule/path/CMakeKconfig
+git submodule add https://github.com/SuicideCatt/cmake-kconfig submodule/path/CMakeKconfig
 git submodule update --init --recursive
 ```
 
