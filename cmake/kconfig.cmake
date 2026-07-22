@@ -79,6 +79,9 @@ function(kconfig_import_dotconfig)
 
 	file(STRINGS "${CMAKE_SOURCE_DIR}/.config" dotconfig_list)
 
+	get_cmake_property(old_variables VARIABLES)
+	list(FILTER old_variables INCLUDE REGEX "^CONFIG_.*")
+
 	foreach(line ${dotconfig_list})
 		if("${line}" MATCHES "^(CONFIG_[^=]+)=([ymn]|.+$)")
 			set(CONF_VARIABLE_NAME "${CMAKE_MATCH_1}")
@@ -108,6 +111,12 @@ function(kconfig_import_dotconfig)
 				endif()
 			endif()
 		endif()
+
+		list(REMOVE_ITEM old_variables "${CONF_VARIABLE_NAME}")
+	endforeach()
+
+	foreach(var ${old_variables})
+		unset("${var}" CACHE)
 	endforeach()
 endfunction()
 
